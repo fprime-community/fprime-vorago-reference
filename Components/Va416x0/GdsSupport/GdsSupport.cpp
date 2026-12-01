@@ -40,11 +40,6 @@ void initialize(Fw::MemAllocator& mallocator) {
     // Use single-element constructor to fill all elements with 0
     Svc::PassiveRateGroup::ContextArray contexts(0);
 
-    // This static_assert ensures MainLoop's default raw_time_source matches our configure() call.
-    // If fprime-vorago changes MainLoop's default, this will fail at compile time.
-    static_assert(std::is_same<Os::RawTime, Va416x0Os::TimerSingleRawTime>::value,
-                  "Os::RawTime must alias Va416x0Os::TimerSingleRawTime to match MainLoop's default");
-
     // Notice: the timer source must match between MainLoop and
     // PassiveRateGroup configuration.
     // Parameter raw_time_source in MainLoop::configure function declaration

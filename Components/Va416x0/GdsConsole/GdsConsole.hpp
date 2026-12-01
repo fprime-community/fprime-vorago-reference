@@ -20,14 +20,16 @@
 #ifndef Va416x0_GdsConsole_HPP
 #define Va416x0_GdsConsole_HPP
 
-#include "Va416x0/Svc/GdsStream/GdsStream.hpp"
-#include "Os/Console.hpp"
+// Included by every user of Os/Console.hpp when selected: must not include autocoded headers
+#include "Os/Interfaces/ConsoleInterface.hpp"
 
 extern "C" {
 #include "stdio.h"
 }
 
 namespace Va416x0 {
+
+class GdsStream;
 
 struct GdsConsoleHandle : public Os::ConsoleHandle {};
 
