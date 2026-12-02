@@ -47,4 +47,4 @@ register_fprime_implementation(
         "${CMAKE_CURRENT_LIST_DIR}/selection/ConsoleSelection.hpp"
 )
 target_link_libraries(Components_Va416x0_GdsConsole INTERFACE
-    "$<LINK_LIBRARY:WHOLE_ARCHIVE,Components_Va416x0_GdsConsole_Implementation>")
+    "Components_Va416x0_GdsConsole_Implementation")
