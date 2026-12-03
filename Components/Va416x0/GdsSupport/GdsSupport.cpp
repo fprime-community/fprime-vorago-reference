@@ -18,10 +18,12 @@
 // ======================================================================
 
 #include "Components/Va416x0/GdsSupport/GdsSupport.hpp"
+#include <type_traits>
 #include "Components/Va416x0/GdsConsole/GdsConsole.hpp"
 #include "Fw/Types/MallocAllocator.hpp"
 #include "Types/MemoryAllocation.hpp"
-#include "Va416x0/Os/TimerRawTime/TimerRawTime.hpp"
+#include "Va416x0/Os/SelectableRawTime/SelectableRawTime.hpp"
+#include "config/RawTimeSelection.hpp"
 
 namespace Va416x0 {
 
@@ -39,6 +41,13 @@ void initialize(Fw::MemAllocator& mallocator) {
     // Configure rate group component with zero-initialized contexts
     // Use single-element constructor to fill all elements with 0
     Svc::PassiveRateGroup::ContextArray contexts(0);
+
+    // MainLoop and PassiveRateGroup take the difference of raw times built on RAWTIME_TIMER_SINGLE.
+    // This static_assert ensures those raw times are Va416x0Os::SelectableRawTime: it honors the
+    // requested source and rejects a difference of raw times built on different sources. Another
+    // selection could ignore the source or reinterpret a raw time of another type.
+    static_assert(std::is_same<Os::Selected::RawTime, Va416x0Os::SelectableRawTime>::value,
+                  "Os::Selected::RawTime must be Va416x0Os::SelectableRawTime to honor RAWTIME_TIMER_SINGLE");
 
     // Notice: the timer source must match between MainLoop and
     // PassiveRateGroup configuration.
