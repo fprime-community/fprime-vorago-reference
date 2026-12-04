@@ -32,6 +32,8 @@ register_fprime_deployment(
         Va416x0_Svc_StrictMallocAllocator
         Components_Va416x0_GdsSupport
         Deployments_Constants
+        # BreadboardGds.cpp configures TimerRawTime directly; it is not the selected Os::RawTime
+        Va416x0_Os_TimerRawTime_Implementation
 )
 
 # Call after register_fprime_deployment so PROJECT_NAME exists.
