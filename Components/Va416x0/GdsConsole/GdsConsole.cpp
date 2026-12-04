@@ -18,7 +18,7 @@
 // ======================================================================
 
 #include "Components/Va416x0/GdsConsole/GdsConsole.hpp"
-#include "Os/Delegate.hpp"
+#include "Va416x0/Svc/GdsStream/GdsStream.hpp"
 
 namespace Va416x0 {
 
@@ -33,15 +33,6 @@ Os::ConsoleHandle* GdsConsole::getHandle() {
 }
 
 }  // namespace Va416x0
-
-namespace Os {
-
-ConsoleInterface* ConsoleInterface::getDelegate(ConsoleHandleStorage& aligned_new_memory,
-                                                const ConsoleInterface* to_copy) {
-    return Os::Delegate::makeDelegate<ConsoleInterface, Va416x0::GdsConsole>(aligned_new_memory, to_copy);
-}
-
-}  // namespace Os
 
 extern "C" {
 int gds_console_put_char(char c) {

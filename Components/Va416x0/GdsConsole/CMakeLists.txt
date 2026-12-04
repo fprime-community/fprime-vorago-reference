@@ -36,11 +36,15 @@ register_fprime_module(
         Va416x0_Svc_GdsStream
 )
 
+# Os::Console is selected at compile time for the whole build. Choosing this implementation places its selection
+# header in config/
 register_fprime_implementation(
         Components_Va416x0_GdsConsole
     IMPLEMENTS
         Os_Console
     INTERFACE
-    DEPENDS
-        Components_Va416x0_GdsConsole_Implementation
+    CONFIGURATION_HEADERS
+        "${CMAKE_CURRENT_LIST_DIR}/selection/ConsoleSelection.hpp"
 )
+target_link_libraries(Components_Va416x0_GdsConsole INTERFACE
+    "Components_Va416x0_GdsConsole_Implementation")

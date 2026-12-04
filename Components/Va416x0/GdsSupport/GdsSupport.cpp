@@ -18,10 +18,12 @@
 // ======================================================================
 
 #include "Components/Va416x0/GdsSupport/GdsSupport.hpp"
+#include <type_traits>
 #include "Components/Va416x0/GdsConsole/GdsConsole.hpp"
 #include "Fw/Types/MallocAllocator.hpp"
 #include "Types/MemoryAllocation.hpp"
-#include "Va416x0/Os/TimerRawTime/TimerRawTime.hpp"
+#include "Va416x0/Os/TimerSingleRawTime/TimerSingleRawTime.hpp"
+#include "config/RawTimeSelection.hpp"
 
 namespace Va416x0 {
 
@@ -42,8 +44,8 @@ void initialize(Fw::MemAllocator& mallocator) {
 
     // This static_assert ensures MainLoop's default raw_time_source matches our configure() call.
     // If fprime-vorago changes MainLoop's default, this will fail at compile time.
-    static_assert(std::is_same<Os::RawTime, Va416x0Os::TimerSingleRawTime>::value,
-                  "Os::RawTime must alias Va416x0Os::TimerSingleRawTime to match MainLoop's default");
+    static_assert(std::is_same<Os::Selected::RawTime, Va416x0Os::TimerSingleRawTime>::value,
+                  "Os::Selected::RawTime must be Va416x0Os::TimerSingleRawTime to match MainLoop's default");
 
     // Notice: the timer source must match between MainLoop and
     // PassiveRateGroup configuration.

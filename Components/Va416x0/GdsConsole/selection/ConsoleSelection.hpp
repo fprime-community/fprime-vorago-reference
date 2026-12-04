@@ -13,27 +13,18 @@
 // limitations under the License.
 
 // ======================================================================
-// \title config/OsSelection.hpp
-// \brief Linux/test override: keep the link-time delegate selections
+// \title GdsConsole/selection/ConsoleSelection.hpp
+// \brief selects Va416x0::GdsConsole as the Os::Console implementation
 // ======================================================================
-#ifndef CONFIG_OSSELECTION_HPP
-#define CONFIG_OSSELECTION_HPP
+#ifndef CONFIG_CONSOLESELECTION_HPP
+#define CONFIG_CONSOLESELECTION_HPP
+
+#include <Components/Va416x0/GdsConsole/GdsConsole.hpp>
 
 namespace Os {
-
-class DelegateRawTime;
-using RawTime = DelegateRawTime;
-
-class DelegateMutex;
-using Mutex = DelegateMutex;
-
-class DelegateConditionVariable;
-using ConditionVariable = DelegateConditionVariable;
-
+namespace Selected {
+using Console = Va416x0::GdsConsole;
+}  // namespace Selected
 }  // namespace Os
 
-#define OS_RAW_TIME_HEADER <Os/DelegateRawTime.hpp>
-#define OS_MUTEX_HEADER <Os/DelegateMutex.hpp>
-#define OS_CONDITION_VARIABLE_HEADER <Os/DelegateConditionVariable.hpp>
-
-#endif  // CONFIG_OSSELECTION_HPP
+#endif  // CONFIG_CONSOLESELECTION_HPP

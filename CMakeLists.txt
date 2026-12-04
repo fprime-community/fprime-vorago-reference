@@ -76,6 +76,8 @@ endif()
 # WORKAROUND: Add fprime framework path so BuildInfoAc can find Fw/Types/BasicTypes.hpp
 # (referenced by FppConstantsAc.hpp). 
 list(APPEND FPRIME_BUILD_LOCATIONS "${FPRIME_FRAMEWORK_PATH}")
+# and the libraries, so it can find Va416x0/Svc/BuildInfo/BuildInfo.hpp
+list(APPEND FPRIME_BUILD_LOCATIONS ${FPRIME_LIBRARY_LOCATIONS})
 
 # Exclude components which assert that FwPacketDescriptor conforms to the Space Packet Protocol.
 # This project does not conform to SPP and does not make use of these components.
